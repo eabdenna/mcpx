@@ -43,6 +43,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- `docs/scanning.md`: the CI section now says that on `pull_request` the scan starts the stdio servers listed in the pull request's config, and what that means for fork pull requests (#272).
 - A test now fails when a `stdio.Config` field is neither compared in `sameSpawn` nor listed as deliberately ignored, so a new spawn setting cannot silently keep a stale child on reload (#281).
 - `install.sh` now ends with a clear next step: `mcpx scan`, or the full path to the binary when the install directory is not on your PATH. New [docs/install.md](docs/install.md) lists ways to try `mcpx scan` without installing (Go, Docker), and `packaging/homebrew/mcpx.rb` holds the formula for a future Homebrew tap (#65).
 - README: add "Status and limits" and "Help wanted" sections (#270).
