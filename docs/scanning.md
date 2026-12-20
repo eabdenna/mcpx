@@ -153,6 +153,7 @@ Notes:
   scanned) fails instead of passing as clean.
 - Scanning starts the servers in your config the way your client does, so only
   scan configs you would run anyway.
+- On `pull_request`, the checkout holds the pull request's version of the config, so the scan starts the stdio servers that the pull request lists, on the runner. A fork pull request runs with a read-only token and no secrets, like your other CI jobs that run its code. If you do not run code from fork pull requests in CI, remove `pull_request:` and keep `push` and `schedule`.
 - Rule ids and fixes are in [docs/scan-rules.md](scan-rules.md).
 
 Without the action, use the CLI directly: `mcpx scan --format sarif --fail-on high .mcp.json > mcpx.sarif`.
